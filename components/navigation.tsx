@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X, ArrowUpRight, ExternalLink } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { navItems } from "@/data/site";
@@ -20,7 +20,7 @@ export function Navigation() {
         <a className="brand" href="#home" aria-label="EDC Home">
           <div className="brand-logo-wrap">
             <Image
-              src="/edc-logo.png"
+              src="/branding/edc-logo-transparent.png"
               alt="EDC Rocket Logo"
               width={38}
               height={38}
@@ -30,30 +30,6 @@ export function Navigation() {
           </div>
           <span>EDC<b>.</b></span>
         </a>
-
-        {/* Center: Venturefest'26 Logo on PC */}
-        <div className="nav-center-slot">
-          <a
-            href="https://venturefest.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-vf-pill"
-            aria-label="Visit Venturefest 2026 Website"
-            title="Explore Venturefest 2026"
-          >
-            <span className="vf-status-dot" />
-            <span className="vf-text-intro">FLAGSHIP FEST</span>
-            <Image
-              src="/venturefest-logo.png"
-              alt="Venturefest '26 Logo"
-              width={140}
-              height={32}
-              className="nav-vf-img"
-              priority
-            />
-            <ExternalLink size={13} className="vf-ext-icon" />
-          </a>
-        </div>
 
         {/* Right: Desktop Links + CTA */}
         <nav aria-label="Primary navigation">
@@ -84,7 +60,7 @@ export function Navigation() {
       <aside className={`mobile-nav ${open ? "open" : ""}`} aria-hidden={!open}>
         <div className="mobile-brand">
           <Image
-            src="/edc-logo.png"
+            src="/branding/edc-logo-transparent.png"
             alt="EDC Logo"
             width={44}
             height={44}
@@ -92,30 +68,6 @@ export function Navigation() {
           />
           <p>ENTREPRENEURSHIP DEVELOPMENT CELL</p>
         </div>
-
-        {/* Mobile Venturefest Highlight */}
-        <a
-          href="https://venturefest.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mobile-vf-banner"
-          onClick={() => setOpen(false)}
-        >
-          <div className="mobile-vf-top">
-            <span className="vf-status-dot" />
-            <span>ANNUAL FLAGSHIP 2026</span>
-          </div>
-          <Image
-            src="/venturefest-logo.png"
-            alt="Venturefest '26"
-            width={160}
-            height={36}
-            className="mobile-vf-img"
-          />
-          <span className="mobile-vf-cta">
-            EXPLORE FESTIVAL <ArrowUpRight size={14} />
-          </span>
-        </a>
 
         <div className="mobile-nav-links">
           {navItems.map((item, i) => (

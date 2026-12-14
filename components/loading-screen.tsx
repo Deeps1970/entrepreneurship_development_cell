@@ -38,7 +38,7 @@ export function LoadingScreen() {
       <div className="loader-main">
         <div className="loader-logo-ring">
           <Image
-            src="/edc-logo.png"
+            src="/branding/edc-logo-transparent.png"
             alt="EDC Rocket"
             width={64}
             height={64}

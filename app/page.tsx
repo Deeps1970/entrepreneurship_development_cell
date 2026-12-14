@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ArrowDown,
@@ -8,8 +8,7 @@ import {
   ChevronRight,
   Plus,
   Sparkles,
-  ExternalLink,
-  Flame,
+  X,
 } from "lucide-react";
 import { LoadingScreen } from "@/components/loading-screen";
 import { Navigation } from "@/components/navigation";
@@ -47,6 +46,55 @@ const ledger = [
 export default function Home() {
   const [node, setNode] = useState(0);
   const [filter, setFilter] = useState("ALL");
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const eventDialogRef = useRef<HTMLDivElement>(null);
+  const eventTriggerRef = useRef<HTMLElement | null>(null);
+  const lightboxButtonRef = useRef<HTMLButtonElement>(null);
+  const lightboxImageRef = useRef<string | null>(null);
+  lightboxImageRef.current = lightboxImage;
+  const selectedEvent = events.find((event) => event.id === selectedEventId);
+
+  useEffect(() => {
+    if (!selectedEventId) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    eventDialogRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (lightboxImageRef.current) setLightboxImage(null);
+        else setSelectedEventId(null);
+        return;
+      }
+      if (event.key !== "Tab" || !eventDialogRef.current) return;
+      const focusable = Array.from(
+        eventDialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      eventTriggerRef.current?.focus();
+    };
+  }, [selectedEventId]);
+
+  useEffect(() => {
+    if (lightboxImage) lightboxButtonRef.current?.focus();
+  }, [lightboxImage]);
 
   const filteredArchive = useMemo(
     () =>
@@ -74,35 +122,6 @@ export default function Home() {
           <span className="hero-kicker-est">DCSE · SRM VADAPALANI</span>
         </div>
 
-        {/* Small Screens Center Hero Banner: Venturefest'26 */}
-        <div className="hero-mobile-vf-container">
-          <a
-            href="https://venturefest.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hero-mobile-vf-card"
-            title="Go to Venturefest 2026 Official Site"
-          >
-            <div className="hero-vf-badge-line">
-              <span className="vf-status-dot" />
-              <span>OFFICIAL FLAGSHIP FESTIVAL 2026</span>
-            </div>
-            <div className="hero-mobile-vf-logo-wrap">
-              <Image
-                src="/venturefest-logo.png"
-                alt="Venturefest 2026"
-                width={260}
-                height={55}
-                className="hero-vf-image"
-                priority
-              />
-            </div>
-            <span className="hero-vf-cta-text">
-              ENTER FESTIVAL PORTAL <ExternalLink size={13} />
-            </span>
-          </a>
-        </div>
-
         {/* Cosmic 3D-Style Orb & Art */}
         <div className="hero-art" aria-hidden="true">
           <div className="hero-orb-core" />
@@ -123,7 +142,7 @@ export default function Home() {
         <aside className="hero-note">
           <div className="hero-note-brand">
             <Image
-              src="/edc-logo.png"
+              src="/branding/edc-logo-transparent.png"
               alt="EDC Logo"
               width={42}
               height={42}
@@ -213,7 +232,7 @@ export default function Home() {
               <i />
               <i />
               <Image
-                src="/edc-logo.png"
+                src="/branding/edc-logo-transparent.png"
                 alt="EDC Orb Logo"
                 width={36}
                 height={36}
@@ -286,67 +305,68 @@ export default function Home() {
             THAT <em>MOVE</em><br />
             PEOPLE.
           </h2>
-          <p>DRAG OR SCROLL TO BROWSE →</p>
+          <p>EXPLORE THE FLAGSHIP EVENT →</p>
         </header>
         <div className="event-track">
-          {events.map((e, i) => (
-            <article className={`event-card ${e.hue}`} key={e.id}>
-              <div className="event-image">
-                <span>
-                  EDC<br />0{i + 1}
-                </span>
-                <i />
-              </div>
-              <small>
-                {e.date} · {e.category}
-              </small>
-              <h3>{e.title}</h3>
-              <p>{e.copy}</p>
-              <a href="#contact">
-                VIEW EVENT <ArrowUpRight size={15} />
-              </a>
-            </article>
+          {events.map((event) => (
+            <button
+              className="event-card"
+              key={event.id}
+              onClick={(e) => {
+                eventTriggerRef.current = e.currentTarget;
+                setSelectedEventId(event.id);
+              }}
+              aria-haspopup="dialog"
+              aria-label={`Explore ${event.title}`}
+            >
+              <span className="event-image">
+                <Image src={event.coverImage} alt={`${event.title} official event artwork`} fill sizes="(max-width: 700px) 90vw, 560px" />
+                <span className="event-image-shade" />
+                <span className="event-image-caption"><b>{event.brandTitle}</b><small>{event.subtitle.toUpperCase()} · {event.year}</small></span>
+              </span>
+              <span className="event-card-meta">{event.category} · {event.year}</span>
+              <span className="event-card-title">{event.title}</span>
+              <span className="event-card-copy">{event.description}</span>
+              <span className="event-card-action">VIEW EVENT <ArrowUpRight size={15} /></span>
+            </button>
           ))}
         </div>
       </section>
 
-      {/* Featured Event: Venturefest 2026 */}
-      <section className="featured">
-        <span className="section-kicker">06 — ANNUAL FLAGSHIP EVENT</span>
-        <div className="summit-globe" aria-hidden="true" />
-        <article>
-          <div className="featured-vf-header">
-            <span className="featured-tag">
-              <Flame size={12} /> VENTUREFEST 2026
-            </span>
-          </div>
-          <h2>
-            THE ROOM<br />
-            WHERE <em>NEXT</em><br />
-            HAPPENS.
-          </h2>
-          <p className="featured-desc">
-            Venturefest 2026: Root to Shoot. The definitive gathering for startup
-            founders, early builders, innovators, and investors hosted by EDC SRM Vadapalani.
-          </p>
-          <div className="featured-actions">
-            <div>
-              <span>
-                14–15 FEB 2026<br />
-                SRM VADAPALANI, CHENNAI
-              </span>
+      {selectedEvent && (
+        <div className="event-modal-backdrop" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setSelectedEventId(null);
+        }}>
+          <div className="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" tabIndex={-1} ref={eventDialogRef}>
+            <button className="event-modal-close" onClick={() => setSelectedEventId(null)} aria-label="Close event details"><X size={20} /></button>
+            <div className="event-modal-scroll">
+              <div className="event-modal-kicker">EVENT / {selectedEvent.year} <span>FLAGSHIP EVENT</span></div>
+              <h2 className="event-modal-wordmark">{selectedEvent.brandTitle}<small>{selectedEvent.subtitle.toUpperCase()}</small></h2>
+              <button className="event-modal-cover" onClick={() => setLightboxImage(selectedEvent.coverImage)} aria-label="View event artwork larger">
+                <Image src={selectedEvent.coverImage} alt="Venturefest 2026 Root to Shoot official artwork" fill sizes="(max-width: 700px) 100vw, 1000px" priority />
+              </button>
+              <h3 id="event-modal-title">{selectedEvent.title}</h3>
+              <p className="event-modal-description">{selectedEvent.description}</p>
+              <section className="event-gallery" aria-label="Event photo gallery">
+                <div><span>GALLERY</span><small>EVENT PHOTOGRAPHS</small></div>
+                {selectedEvent.gallery.length ? (
+                  <div className="event-gallery-grid">
+                    {selectedEvent.gallery.map((image) => (
+                      <button key={image} onClick={() => setLightboxImage(image)} aria-label="View event photo larger">
+                        <Image src={image} alt="Venturefest event photograph" fill sizes="(max-width: 700px) 45vw, 300px" />
+                      </button>
+                    ))}
+                  </div>
+                ) : <p className="event-gallery-placeholder">Event photographs will be added here when available.</p>}
+              </section>
+              <a className="button event-website" href={selectedEvent.externalUrl} target="_blank" rel="noopener noreferrer">
+                VISIT VENTUREFEST WEBSITE <ArrowUpRight size={16} />
+              </a>
             </div>
-            <a
-              className="button"
-              href="https://venturefest.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              EXPLORE VENTUREFEST 2026 <ArrowUpRight size={16} />
-            </a>
           </div>
-        </article>
-      </section>
+          {lightboxImage && <button ref={lightboxButtonRef} className="event-lightbox" onClick={() => setLightboxImage(null)} aria-label="Close enlarged image"><Image src={lightboxImage} alt="Enlarged Venturefest artwork" fill sizes="100vw" /><span>CLICK TO CLOSE</span></button>}
+        </div>
+      )}
 
       {/* Team / BOD Section */}
       <TeamSection />
@@ -457,7 +477,7 @@ export default function Home() {
         <div className="footer-brand">
           <div className="footer-brand-title">
             <Image
-              src="/edc-logo.png"
+              src="/branding/edc-logo-transparent.png"
               alt="EDC Rocket Logo"
               width={38}
               height={38}

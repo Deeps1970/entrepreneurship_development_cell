@@ -135,63 +135,6 @@ button {
   color: var(--blue-glow);
 }
 
-/* Venturefest'26 Logo in Center of Navbar on PC */
-.nav-center-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.nav-vf-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 14px;
-  background: linear-gradient(135deg, rgba(8, 15, 36, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  border-radius: 9999px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(56, 189, 248, 0.15);
-}
-
-.nav-vf-pill:hover {
-  border-color: var(--blue-glow);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 22px rgba(56, 189, 248, 0.35);
-  transform: translateY(-1.5px) scale(1.02);
-  background: linear-gradient(135deg, rgba(12, 22, 54, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
-}
-
-.vf-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
-  animation: pulse-dot 2s infinite ease-in-out;
-}
-
-.vf-text-intro {
-  font: 600 9px 'DM Mono', monospace;
-  color: var(--blue-glow);
-  letter-spacing: 0.1em;
-}
-
-.nav-vf-img {
-  height: 24px;
-  width: auto;
-  object-fit: contain;
-}
-
-.vf-ext-icon {
-  color: var(--muted);
-  transition: color 0.2s, transform 0.2s;
-}
-
-.nav-vf-pill:hover .vf-ext-icon {
-  color: #fff;
-  transform: translate(1px, -1px);
-}
-
 /* Nav links */
 .nav nav {
   display: flex;
@@ -305,69 +248,6 @@ footer a {
 
 .hero-kicker-est {
   color: var(--blue-glow);
-}
-
-/* Center Venturefest Banner for Mobile in Hero */
-.hero-mobile-vf-container {
-  display: none; /* Shown on small screens via media query */
-  margin: 25px auto 15px;
-  width: 100%;
-  max-width: 440px;
-  z-index: 5;
-}
-
-.hero-mobile-vf-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 20px;
-  background: linear-gradient(145deg, rgba(12, 27, 60, 0.85) 0%, rgba(4, 9, 22, 0.95) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(2, 132, 199, 0.25);
-  text-align: center;
-  transition: all 0.3s ease;
-}
-
-.hero-mobile-vf-card:hover {
-  border-color: var(--blue-glow);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 35px rgba(56, 189, 248, 0.4);
-  transform: translateY(-2px);
-}
-
-.hero-vf-badge-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font: 600 10px 'DM Mono', monospace;
-  color: var(--blue-glow);
-  letter-spacing: 0.12em;
-}
-
-.hero-mobile-vf-logo-wrap {
-  width: 100%;
-  max-width: 250px;
-  display: flex;
-  justify-content: center;
-}
-
-.hero-vf-image {
-  max-height: 48px;
-  width: auto;
-  object-fit: contain;
-}
-
-.hero-vf-cta-text {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: 600 11px 'DM Mono', monospace;
-  color: #fff;
-  background: rgba(2, 132, 199, 0.25);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 6px 14px;
-  border-radius: 9999px;
 }
 
 /* Cosmic Hero Art: 3D Orb */
@@ -611,6 +491,10 @@ h2 em,
   line-height: 0.9;
   font-weight: 800;
   letter-spacing: -0.09em;
+}
+
+.about-title em {
+  font-size: 0.7em;
 }
 
 .about-copy {
@@ -958,12 +842,11 @@ h2 em,
 }
 
 .event-track {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 560px));
   gap: 20px;
-  overflow-x: auto;
-  padding: 60px 8vw 30px 0;
-  scroll-snap-type: x mandatory;
-  cursor: grab;
+  padding: 50px 8vw 30px 0;
+  align-items: stretch;
 }
 
 .event-track::-webkit-scrollbar {
@@ -976,13 +859,16 @@ h2 em,
 }
 
 .event-card {
-  scroll-snap-align: start;
-  flex: 0 0 min(390px, 78vw);
+  width: 100%;
+  min-width: 0;
   background: #080f24;
   border: 1px solid rgba(56, 189, 248, 0.16);
-  border-radius: 8px;
-  padding: 18px;
-  transition: all 0.35s ease;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .event-card:hover {
@@ -992,42 +878,44 @@ h2 em,
 }
 
 .event-image {
-  height: 310px;
+  height: clamp(230px, 34vw, 380px);
   position: relative;
   overflow: hidden;
-  border-radius: 4px;
-  background: linear-gradient(145deg, #0f2b58, #050b18);
+  display: block;
+  border-radius: 6px;
+  background: radial-gradient(ellipse at 70% 55%, #102e65, #050a16 70%);
 }
 
-.event-card.two .event-image {
-  background: linear-gradient(145deg, #071738, #03457a);
+.event-image img {
+  object-fit: contain;
+  padding: 24px;
 }
 
-.event-card.three .event-image {
-  background: linear-gradient(145deg, #09315d, #051020);
-}
-
-.event-card.four .event-image {
-  background: linear-gradient(145deg, #05142e, #134e85);
-}
-
-.event-image::before {
-  content: "";
+.event-image-shade {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 16px);
+  background: linear-gradient(0deg, rgba(3, 7, 18, 0.88), transparent 65%);
 }
 
-.event-image span {
-  font-size: 58px;
-  line-height: 0.75;
-  font-weight: 800;
+.event-image-caption {
   position: absolute;
-  left: 20px;
-  bottom: 22px;
-  letter-spacing: -0.1em;
-  z-index: 2;
-  color: #fff;
+  display: grid;
+  gap: 5px;
+  left: 22px;
+  bottom: 20px;
+  text-shadow: 0 2px 12px #030712;
+}
+
+.event-image-caption b {
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  letter-spacing: -0.06em;
+}
+
+.event-image-caption small,
+.event-card-meta {
+  font: 600 10px 'DM Mono', monospace;
+  color: var(--blue-glow);
+  letter-spacing: 0.11em;
 }
 
 .event-image i {
@@ -1040,29 +928,138 @@ h2 em,
   top: -30px;
 }
 
-.event-card small {
+.event-card-meta {
   display: block;
   margin-top: 18px;
-  font: 500 10px 'DM Mono', monospace;
-  color: var(--blue-glow);
 }
 
-.event-card h3 {
+.event-card-title {
+  display: block;
   font-size: 26px;
   letter-spacing: -0.06em;
   margin: 8px 0;
 }
 
-.event-card p {
+.event-card-copy {
+  display: block;
   font-size: 13px;
   line-height: 1.6;
   color: var(--muted-light);
-  min-height: 42px;
+  min-height: 44px;
 }
 
-.event-card a {
+.event-card-action {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
   margin: 20px 0 6px;
+  font: 500 11px 'DM Mono', monospace;
+  color: var(--blue-glow);
 }
+
+.event-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 4vh 24px;
+  background: rgba(1, 4, 12, 0.84);
+  backdrop-filter: blur(12px);
+  animation: event-overlay-in 0.24s ease both;
+}
+
+.event-modal {
+  position: relative;
+  width: min(100%, 1040px);
+  max-height: 85vh;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(8, 19, 43, 0.98), rgba(3, 7, 18, 0.99));
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.75), 0 0 45px rgba(2, 132, 199, 0.14);
+  animation: event-modal-in 0.32s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.event-modal:focus { outline: none; }
+
+.event-modal-scroll {
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: clamp(24px, 5vw, 56px);
+}
+
+.event-modal-close {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgba(3, 7, 18, 0.86);
+}
+
+.event-modal-kicker,
+.event-gallery > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--blue-glow);
+  font: 600 10px 'DM Mono', monospace;
+  letter-spacing: 0.13em;
+}
+
+.event-modal-kicker span,
+.event-gallery small { color: var(--muted); }
+
+.event-modal-wordmark {
+  margin: 26px 0 24px;
+  font-size: clamp(2.3rem, 7vw, 5rem);
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+}
+
+.event-modal-wordmark small {
+  display: block;
+  margin-top: 12px;
+  color: #ef4444;
+  font: 600 0.32em 'DM Mono', monospace;
+  letter-spacing: 0.22em;
+}
+
+.event-modal-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(190px, 37vw, 380px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 60% 55%, #102e65, #040916 72%);
+}
+
+.event-modal-cover img { object-fit: contain; padding: 18px; }
+.event-modal h3 { margin: 28px 0 8px; font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -0.06em; }
+.event-modal-description { max-width: 720px; color: var(--muted-light); line-height: 1.75; }
+
+.event-gallery { margin: 32px 0; padding-top: 22px; border-top: 1px solid var(--line); }
+.event-gallery-placeholder { margin: 16px 0 0; padding: 20px; border: 1px dashed var(--line-strong); border-radius: 8px; color: var(--muted); font-size: 13px; }
+.event-gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+.event-gallery-grid button { position: relative; min-height: 180px; overflow: hidden; border-radius: 6px; background: #050b18; }
+.event-gallery-grid img { object-fit: cover; transition: transform 0.3s ease; }
+.event-gallery-grid button:hover img { transform: scale(1.04); }
+.event-website { margin-top: 4px; }
+
+.event-lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(1, 4, 12, 0.96); display: grid; place-items: center; padding: 5vh 5vw; animation: event-overlay-in 0.2s ease both; }
+.event-lightbox img { object-fit: contain; }
+.event-lightbox span { position: absolute; bottom: 22px; font: 10px 'DM Mono', monospace; color: #fff; letter-spacing: 0.12em; }
+
+@keyframes event-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes event-modal-in { from { opacity: 0; transform: scale(0.96) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 
 /* ==========================================================================
    FEATURED EVENT / VENTUREFEST 2026
@@ -2274,12 +2271,16 @@ footer small i {
   .team-portrait-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .event-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-right: 0;
+  }
 }
 
 @media (max-width: 800px) {
   .nav nav,
-  .nav > .join,
-  .nav-center-slot {
+  .nav > .join {
     display: none;
   }
 
@@ -2290,11 +2291,6 @@ footer small i {
   .menu {
     display: block;
     margin-left: auto;
-  }
-
-  /* Show Venturefest in center of Hero on small screens */
-  .hero-mobile-vf-container {
-    display: block;
   }
 
   .mobile-nav {
@@ -2327,45 +2323,6 @@ footer small i {
     color: var(--blue-glow);
     margin: 0;
     letter-spacing: 0.08em;
-  }
-
-  .mobile-vf-banner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 16px;
-    background: linear-gradient(135deg, rgba(12, 27, 60, 0.95), rgba(4, 9, 22, 0.95));
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-    text-align: center;
-  }
-
-  .mobile-vf-top {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font: 600 9px 'DM Mono', monospace;
-    color: var(--blue-glow);
-    letter-spacing: 0.1em;
-  }
-
-  .mobile-vf-img {
-    height: 32px;
-    width: auto;
-    object-fit: contain;
-  }
-
-  .mobile-vf-cta {
-    font: 600 10px 'DM Mono', monospace;
-    color: #fff;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(2, 132, 199, 0.3);
-    padding: 4px 10px;
-    border-radius: 9999px;
   }
 
   .mobile-nav-links {
@@ -2540,6 +2497,48 @@ footer small i {
 }
 
 @media (max-width: 520px) {
+  .event-track {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 34px;
+  }
+
+  .event-modal-backdrop {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .event-modal {
+    width: 100%;
+    max-height: 95dvh;
+    align-self: end;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .event-modal-scroll {
+    max-height: 95dvh;
+    padding: 58px 20px 28px;
+  }
+
+  .event-modal-close {
+    position: sticky;
+    float: right;
+    top: 10px;
+    margin: 10px 10px -52px 0;
+  }
+
+  .event-modal-kicker {
+    padding-right: 44px;
+    flex-wrap: wrap;
+  }
+
+  .event-modal-cover {
+    height: 220px;
+  }
+
+  .event-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .team-portrait-grid {
     grid-template-columns: 1fr;
   }
